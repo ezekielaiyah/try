@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Login & Register</title>
+  <link rel="stylesheet" href="yang.css" />
+</head>
+<body>
+
+<div class="card">
+  <div id="message"></div> 
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button id="tab-register" class="active">Register</button>
+    <button id="tab-login">Login</button>
+  </div>
+
+  <!-- Register Form -->
+  <form id="registerForm">
+    <input type="text" id="regName" placeholder="Name | Nickname " required>
+    <input type="email" id="regEmail" placeholder="Email" required>
+    <input type="password" id="regPassword" placeholder="Password"
+      pattern="(?=.*[a-z])(?=.*[A-Z]).{8,}"
+      title="At least 8 characters with uppercase and lowercase" required>
+    
+    <button type="submit" class="submit-btn">Register</button>
+  </form>
+
+  <!-- Login Form -->
+<form id="loginForm" onsubmit="return goHome()" style="display:none;">
+  <input type="email" id="loginEmail" placeholder="Email" required>
+  <input type="password" id="loginPassword" placeholder="Password"
+    pattern="(?=.*[a-z])(?=.*[A-Z]).{8,}"
+    title="At least 8 characters with uppercase and lowercase" required>
+  <button type="submit" class="submit-btn">Login</button>
+</form>
+
+<script>
+  function goHome() {
+    // Get the form
+    const form = document.getElementById("loginForm");
+
+    // Check if the form is valid
+    if (form.checkValidity()) {
+      // Redirect only if valid
+      window.location.href = 'index.html';
+      return false; // Prevent actual form submission
+    } else {
+      // Let browser show validation errors
+      return true;
+    }
+  }
+</script>
+
+    
+  </form>
+</div>
+
+<script src="iyah.js"></script>
+</body>
+</html>
